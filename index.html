@@ -13,6 +13,8 @@
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
       --border: #334155;
+      --danger: #f87171;
+      --ok: #34d399;
     }
     * { box-sizing: border-box; }
     body {
@@ -21,80 +23,236 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
     }
-    .card {
+    .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 720px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 20px 40px rgba(0,0,0,.35);
+      align-self: flex-start;
     }
     .badge {
       display: inline-block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--accent);
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
       margin-bottom: 14px;
     }
-    h1 { margin: 0 0 8px; font-size: 1.5rem; }
-    .sub { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; }
-    .verse-box {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      min-height: 130px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 18px;
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
-    .ref { font-weight: 700; color: var(--accent); font-size: 1rem; }
-    .texto { font-size: 1.12rem; line-height: 1.6; margin: 0; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    button {
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
       border: 0;
       border-radius: 10px;
       padding: 11px 16px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #082f49; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
+    button.primary:hover { background: var(--accent-hover); }
+    button.secondary {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .status { margin-top: 12px; font-size: 0.85rem; color: var(--muted); min-height: 20px; }
+    .verse-box {
+      margin-top: 18px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .ref { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .texto { margin: 0; line-height: 1.55; font-size: 1.05rem; }
+    .status { margin-top: 12px; font-size: 0.88rem; min-height: 20px; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--danger); }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--accent); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <main class="card">
+  <main class="container">
     <div id="badgeSemana" class="badge">Calculando semana...</div>
-    <h1>Tu Proverbio Asignado</h1>
-    <p id="rangoTexto" class="sub">Cargando rango de capítulos...</p>
+    <h1>Proverbios de la Semana</h1>
+    <p id="rangoTexto" class="sub">Cargando rango...</p>
 
-    <section class="verse-box">
-      <div id="referencia" class="ref">Esperando asignación...</div>
-      <p id="versiculoTexto" class="texto">Presiona el botón para recibir tu versículo de esta semana.</p>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="estudiante" type="button">Estudiante</button>
+      <button class="tab-btn" data-tab="maestro" type="button">Panel de Maestros</button>
+    </div>
+
+    <!-- PANEL ESTUDIANTE -->
+    <section id="panel-estudiante" class="panel active">
+      <div class="grid">
+        <div>
+          <label for="estNombre">Nombre y Apellido</label>
+          <input id="estNombre" type="text" placeholder="Ej: Juan Pérez" />
+        </div>
+        <div>
+          <label for="estCedula">Cédula</label>
+          <input id="estCedula" type="text" placeholder="Ej: 28123456" />
+        </div>
+        <div>
+          <label for="estClase">Clase</label>
+          <select id="estClase">
+            <option value="">Selecciona tu clase</option>
+            <option value="Jóvenes A">Jóvenes A</option>
+            <option value="Jóvenes B">Jóvenes B</option>
+            <option value="Jóvenes C">Jóvenes C</option>
+            <option value="Adultos A">Adultos A</option>
+            <option value="Adultos B">Adultos B</option>
+            <option value="Adultos C">Adultos C</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnAsignar" class="primary" type="button">Obtener mi versículo</button>
+        <button id="btnCopiar" class="secondary" type="button" disabled>Copiar</button>
+      </div>
+
+      <div id="statusEst" class="status"></div>
+
+      <div id="verseBox" class="verse-box" style="display:none;">
+        <div id="referencia" class="ref"></div>
+        <p id="versiculoTexto" class="texto"></p>
+      </div>
     </section>
 
-    <div class="actions">
-      <button id="btnAsignar" class="btn-primary" type="button">Obtener mi versículo</button>
-      <button id="btnCopiar" class="btn-secondary" type="button" disabled>Copiar</button>
-    </div>
-    <div id="status" class="status"></div>
+    <!-- PANEL MAESTRO -->
+    <section id="panel-maestro" class="panel">
+      <div class="grid">
+        <div>
+          <label for="maeNombre">Nombre (solo para registrarse)</label>
+          <input id="maeNombre" type="text" placeholder="Ej: María Gómez" />
+        </div>
+        <div>
+          <label for="maeCedula">Cédula de Maestro</label>
+          <input id="maeCedula" type="text" placeholder="Ej: 15123456" />
+        </div>
+        <div>
+          <label for="maeClave">Clave Especial</label>
+          <input id="maeClave" type="password" placeholder="Clave de maestros" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="filtroSemana">Semana a consultar</label>
+          <select id="filtroSemana">
+            <option value="1">Semana 1 (Cap. 10–14)</option>
+            <option value="2">Semana 2 (Cap. 15–19)</option>
+            <option value="3">Semana 3 (Cap. 20–24)</option>
+            <option value="4">Semana 4 (Cap. 25–29)</option>
+          </select>
+        </div>
+        <div>
+          <label for="filtroClase">Filtrar por clase</label>
+          <select id="filtroClase">
+            <option value="TODAS">Todas las clases</option>
+            <option value="Jóvenes A">Jóvenes A</option>
+            <option value="Jóvenes B">Jóvenes B</option>
+            <option value="Jóvenes C">Jóvenes C</option>
+            <option value="Adultos A">Adultos A</option>
+            <option value="Adultos B">Adultos B</option>
+            <option value="Adultos C">Adultos C</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnRegMaestro" class="secondary" type="button">Registrarme como Maestro (máx. 12)</button>
+        <button id="btnVerLista" class="primary" type="button">Ver versículos asignados</button>
+      </div>
+
+      <div id="statusMae" class="status"></div>
+
+      <div id="tablaWrap" class="table-wrap" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Clase</th>
+              <th>Nombre</th>
+              <th>Cédula</th>
+              <th>Versículo</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script type="module">
@@ -123,71 +281,186 @@
     }
 
     const semanaActual = calcularSemanaActual();
-    const storageKey = `proverbio_asignado_semana_${semanaActual}`;
+    document.getElementById("badgeSemana").textContent = `Semana ${semanaActual}`;
+    document.getElementById("rangoTexto").textContent = `Rango activo: ${RANGOS[semanaActual]}`;
+    document.getElementById("filtroSemana").value = String(semanaActual);
 
-    const badgeSemana = document.getElementById("badgeSemana");
-    const rangoTexto = document.getElementById("rangoTexto");
-    const referenciaEl = document.getElementById("referencia");
-    const versiculoEl = document.getElementById("versiculoTexto");
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    // Estudiante
+    const estNombre = document.getElementById("estNombre");
+    const estCedula = document.getElementById("estCedula");
+    const estClase = document.getElementById("estClase");
     const btnAsignar = document.getElementById("btnAsignar");
     const btnCopiar = document.getElementById("btnCopiar");
-    const statusEl = document.getElementById("status");
+    const statusEst = document.getElementById("statusEst");
+    const verseBox = document.getElementById("verseBox");
+    const referencia = document.getElementById("referencia");
+    const versiculoTexto = document.getElementById("versiculoTexto");
 
-    badgeSemana.textContent = `Semana ${semanaActual}`;
-    rangoTexto.textContent = `Rango activo: ${RANGOS[semanaActual]}`;
-
-    let versiculoActual = null;
-
-    function pintarVersiculo(v, desdeCache = false) {
-      versiculoActual = v;
-      referenciaEl.textContent = `Proverbios ${v.capitulo}:${v.versiculo}`;
-      versiculoEl.textContent = v.texto;
-      btnCopiar.disabled = false;
-      btnAsignar.textContent = "Ya tienes versículo asignado";
-      btnAsignar.disabled = true;
-      statusEl.textContent = desdeCache
-        ? "Recuperado desde tu memoria local (localStorage)."
-        : "Asignado y marcado como usado en Supabase.";
-    }
-
-    const guardado = localStorage.getItem(storageKey);
-    if (guardado) {
-      try {
-        pintarVersiculo(JSON.parse(guardado), true);
-      } catch {
-        localStorage.removeItem(storageKey);
-      }
-    }
+    let ultimoVersiculo = null;
 
     btnAsignar.addEventListener("click", async () => {
-      btnAsignar.disabled = true;
-      statusEl.textContent = "Consultando Supabase...";
+      const nombre = estNombre.value.trim();
+      const cedula = estCedula.value.trim();
+      const clase = estClase.value;
 
-      const { data, error } = await supabase.rpc("obtener_versiculo_aleatorio", {
-        semana_actual: semanaActual
+      if (!nombre || !cedula || !clase) {
+        statusEst.className = "status err";
+        statusEst.textContent = "Completa tu nombre, cédula y clase.";
+        return;
+      }
+
+      btnAsignar.disabled = true;
+      statusEst.className = "status";
+      statusEst.textContent = "Buscando tu versículo...";
+
+      const { data, error } = await supabase.rpc("registrar_y_asignar", {
+        p_nombre: nombre,
+        p_cedula: cedula,
+        p_clase: clase,
+        p_semana: semanaActual
       });
 
+      btnAsignar.disabled = false;
+
       if (error) {
-        statusEl.textContent = `Error: ${error.message}`;
-        btnAsignar.disabled = false;
+        statusEst.className = "status err";
+        statusEst.textContent = `Error: ${error.message}`;
         return;
       }
 
       const fila = Array.isArray(data) ? data[0] : data;
-      if (!fila) {
-        statusEl.textContent = "No quedan versículos disponibles en el rango de esta semana.";
-        return;
-      }
-
-      localStorage.setItem(storageKey, JSON.stringify(fila));
-      pintarVersiculo(fila, false);
+      ultimoVersiculo = fila;
+      referencia.textContent = `Proverbios ${fila.capitulo}:${fila.versiculo} — ${fila.clase}`;
+      versiculoTexto.textContent = fila.texto;
+      verseBox.style.display = "block";
+      btnCopiar.disabled = false;
+      statusEst.className = "status ok";
+      statusEst.textContent = fila.ya_existia
+        ? "Ya tenías un versículo asignado esta semana. Aquí lo tienes de nuevo."
+        : "¡Versículo asignado y registrado correctamente!";
     });
 
     btnCopiar.addEventListener("click", async () => {
-      if (!versiculoActual) return;
-      const textoCopia = `Proverbios ${versiculoActual.capitulo}:${versiculoActual.versiculo} — "${versiculoActual.texto}"`;
-      await navigator.clipboard.writeText(textoCopia);
-      statusEl.textContent = "Copiado al portapapeles.";
+      if (!ultimoVersiculo) return;
+      const txt = `${ultimoVersiculo.nombre} (${ultimoVersiculo.clase}) — Proverbios ${ultimoVersiculo.capitulo}:${ultimoVersiculo.versiculo}: "${ultimoVersiculo.texto}"`;
+      await navigator.clipboard.writeText(txt);
+      statusEst.className = "status ok";
+      statusEst.textContent = "Copiado al portapapeles.";
+    });
+
+    // Maestros
+    const maeNombre = document.getElementById("maeNombre");
+    const maeCedula = document.getElementById("maeCedula");
+    const maeClave = document.getElementById("maeClave");
+    const filtroSemana = document.getElementById("filtroSemana");
+    const filtroClase = document.getElementById("filtroClase");
+    const btnRegMaestro = document.getElementById("btnRegMaestro");
+    const btnVerLista = document.getElementById("btnVerLista");
+    const statusMae = document.getElementById("statusMae");
+    const tablaWrap = document.getElementById("tablaWrap");
+    const tablaBody = document.getElementById("tablaBody");
+
+    let datosConsulta = [];
+
+    btnRegMaestro.addEventListener("click", async () => {
+      const nombre = maeNombre.value.trim();
+      const cedula = maeCedula.value.trim();
+      const clave = maeClave.value.trim();
+
+      if (!nombre || !cedula || !clave) {
+        statusMae.className = "status err";
+        statusMae.textContent = "Ingresa tu nombre, cédula y la clave especial.";
+        return;
+      }
+
+      statusMae.className = "status";
+      statusMae.textContent = "Registrando maestro...";
+
+      const { data, error } = await supabase.rpc("registrar_maestro", {
+        p_nombre: nombre,
+        p_cedula: cedula,
+        p_clave: clave
+      });
+
+      if (error) {
+        statusMae.className = "status err";
+        statusMae.textContent = `Error: ${error.message}`;
+        return;
+      }
+
+      statusMae.className = "status ok";
+      statusMae.textContent = data;
+    });
+
+    function pintarTabla() {
+      const claseSel = filtroClase.value;
+      const filtrados = claseSel === "TODAS"
+        ? datosConsulta
+        : datosConsulta.filter((r) => r.clase === claseSel);
+
+      tablaBody.innerHTML = "";
+      if (filtrados.length === 0) {
+        tablaBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Sin registros para este filtro.</td></tr>`;
+      } else {
+        filtrados.forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${r.clase}</td>
+            <td>${r.nombre}</td>
+            <td>${r.cedula}</td>
+            <td><strong>Prov. ${r.capitulo}:${r.versiculo}</strong><br>${r.texto}</td>
+          `;
+          tablaBody.appendChild(tr);
+        });
+      }
+      tablaWrap.style.display = "block";
+    }
+
+    filtroClase.addEventListener("change", () => {
+      if (datosConsulta.length > 0) pintarTabla();
+    });
+
+    btnVerLista.addEventListener("click", async () => {
+      const cedula = maeCedula.value.trim();
+      const clave = maeClave.value.trim();
+      const semana = Number(filtroSemana.value);
+
+      if (!cedula || !clave) {
+        statusMae.className = "status err";
+        statusMae.textContent = "Ingresa tu cédula y la clave especial para consultar.";
+        return;
+      }
+
+      statusMae.className = "status";
+      statusMae.textContent = "Consultando registros...";
+
+      const { data, error } = await supabase.rpc("consultar_asignaciones_maestro", {
+        p_cedula: cedula,
+        p_clave: clave,
+        p_semana: semana
+      });
+
+      if (error) {
+        statusMae.className = "status err";
+        statusMae.textContent = `Error: ${error.message}`;
+        tablaWrap.style.display = "none";
+        return;
+      }
+
+      datosConsulta = data || [];
+      statusMae.className = "status ok";
+      statusMae.textContent = `Mostrando ${datosConsulta.length} registro(s) de la Semana ${semana}.`;
+      pintarTabla();
     });
   </script>
 </body>
